@@ -45,6 +45,30 @@ def test_an_idle_carrier_never_pays_more_than_nothing():
         assert (G.shapley_costs(s.values, 4)[2:] <= 1e-12).all(), seed
 
 
+def test_with_two_stops_the_most_expensive_stop_is_the_one_farther_from_the_depot():
+    """README: Entlastung(a) - Entlastung(b) = 2 * (d(Depot, a) - d(Depot, b)); geprüft über verschiedene Streuungen."""
+    for spread in (2, 15, 60, 100):
+        for seed in range(20):
+            solved = A.solve(make_instance(3, 2, spread, 0, seed))
+            inst = solved.inst
+            for i in range(3):
+                full = inst.own[i]
+                gain = [solved.tours[i][full] - solved.tours[i][full ^ (1 << j)] for j in inst.stops_of(i)]
+                dist = [float(np.linalg.norm(inst.stops[j] - inst.depots[i])) for j in inst.stops_of(i)]
+                assert gain[0] - gain[1] == pytest.approx(2 * (dist[0] - dist[1]), abs=1e-9), (spread, seed, i)
+                assert P.pick_teuerster(solved, i) == P.pick_weit_vom_depot(solved, i), (spread, seed, i)
+
+
+def test_an_extra_vehicle_never_raises_the_cost_of_any_coalition():
+    """README: ein Spediteur ohne Aufträge hat nie einen positiven Shapley-Anteil, weil sein Fahrzeug die Kosten keiner Koalition erhöht."""
+    for spread in (2, 30, 100):
+        for seed in range(5):
+            values = A.solve(make_instance(4, 3, spread, 2, seed)).values
+            for mask in range(16):
+                for i in (2, 3):
+                    assert values[mask | (1 << i)] <= values[mask] + 1e-12, (spread, seed, mask, i)
+
+
 def test_two_stops_at_the_same_place_and_a_stop_on_the_depot():
     """Gleichstand und Entartung: Stopps auf demselben Punkt kosten keinen Umweg, ein Stopp auf dem Depot kostet nichts."""
     inst = build_instance([(0, 0), (4, 0)], [(2, 0), (2, 0), (0, 0)], [0, 0, 1])

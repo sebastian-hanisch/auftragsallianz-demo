@@ -263,7 +263,7 @@ else:
             """
 Gansterer und Hartl schreiben im Newsletter (IFORS News, Dezember 2016) und im Überblick (arXiv 1706.05254), die besten Kriterien zur Bewertung von Aufträgen für den Pool
 nähmen **geografische Aspekte** in den Blick und schlügen **reine Gewinnstrategien** deutlich. Im Überblick steht dazu eine Abbildung, in der ein Spediteur nach dem **Grenzgewinn** wählt
-und zwei andere **geografische Informationen** einbeziehen. Eine genaue Definition der Kriterien steht in diesen beiden Texten nicht; sie verweisen auf einen Aufsatz, der hier **nicht gelesen** ist.
+und zwei andere **geografische Informationen** einbeziehen. Eine genaue Definition der Kriterien steht in diesen beiden Texten nicht. Der Überblick verweist auf einen nicht frei zugänglichen Aufsatz (Gansterer und Hartl 2016, OR Spectrum); die Aussage ist hier nach Newsletter und Überblick zitiert.
 
 Darum sind hier **vier Lesarten von „geografisch“** gebaut und **eine Lesart von „Gewinn“** (die Entlastung der eigenen Tour). Ob die Aussage der Literatur in diesem Modell gilt,
 zeigt die Zählung oben, und sie gilt nur für diese Lesarten in diesem Modell (Fahrzeuge ohne Kapazität, ein Stopp je Spediteur abgegeben, keine Preise, keine Auktion).
@@ -335,7 +335,7 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
 
 **Bekannte Probleme und Unsicherheiten**
 - Die Experimente laufen über feste Zufallsinstanzen (nach Einstellung 10 bis {C.NINST_MAX}); die Mittel schwanken mit dieser Stichprobe. Die Zahlen der README stammen aus größeren oder anderen festen Stichproben und können davon abweichen.
-- Die geografischen Auswahlregeln sind **eigene Lesarten** nach Newsletter und Überblick; die Definitionen der Literatur sind nicht gelesen.
+- Die geografischen Auswahlregeln sind **eigene Lesarten** nach Newsletter und Überblick; diese beiden Texte definieren die Kriterien nicht.
 - Die Anzeige wurde im Browser an Presets und am Regler-Maximum geprüft, nicht auf jedem Gerät und nicht mit Touch-Bedienung.
         """
     )
@@ -381,7 +381,8 @@ Die bestmögliche Wahl minimiert $K(o)$ über alle $\prod_i \lvert P_i \rvert$ K
 
 **Literatur** (nur gelesen, was hier steht): M. Gansterer, R. F. Hartl: *Collaborative vehicle routing: a survey*, arXiv:1706.05254 (2017; nur die arXiv-Fassung gelesen).
 M. Gansterer, R. F. Hartl: *Combinatorial Auctions in Collaborative Vehicle Routing*, IFORS News (Dezember 2016, Beitrag in der Reihe Tutorials; nur dieser Beitrag gelesen).
-Quellen zu Held-Karp, Shapley-Wert und Bondareva-Shapley-Satz sind hier **nicht geprüft** und deshalb nicht zitiert.
+Held-Karp: D. Eppstein, *Exact TSP algorithm* (Vorlesungsfolien CS 163/265, Lecture 5b, University of California, Irvine), die Bellman (1962) und Held und Karp (1962) als Ursprung nennen.
+Shapley-Wert, Kern, Least Core und der Satz von Bondareva und Shapley: Y. Shoham, K. Leyton-Brown, *Multiagent Systems* (2009), Abschnitt 12.2 (Definitionen 12.2.8, 12.2.9, 12.2.17, Satz 12.2.11), dort für Auszahlungsspiele; hier in der Kostenfassung.
         """
     )
 
