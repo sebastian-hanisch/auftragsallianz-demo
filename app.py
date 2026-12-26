@@ -79,6 +79,17 @@ Weiter unten: die **Kernfrage**, vier Abschnitte **🔬 Experiment**, **🚧 Wo 
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/auftraege-zusammenlegen-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Mehrere Spediteure haben je ein Depot, ein Fahrzeug und eigene Kundschaft. Fährt jeder für sich, kreuzen sich die Wege oft, weil Kunden des einen näher beim anderen liegen. In der **Allianz** darf jedes Fahrzeug jeden Auftrag übernehmen. Wie viel das spart, hängt vor allem davon ab, wie stark sich die Liefergebiete überschneiden. Die Ersparnis muss dann aufgeteilt werden, und dafür gibt es mehr als eine Regel. Die Demo rechnet an erfundenen Kundenlagen nach, was das Zusammenlegen bringt, wer wie viel bekommt und welchen Auftrag man abgeben sollte, wenn man nur einen teilen will. Es ist ein vereinfachtes Modell.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/auftraege-zusammenlegen-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 load_permalink_settings()
 init_session_state_defaults()
 
@@ -341,6 +352,27 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
     )
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/auftraege-zusammenlegen-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind die Depots und Stopps der Spediteure. Gesucht sind die Kosten jeder Koalition, also die Gesamtstrecke bei der besten Verteilung ihrer Stopps auf ihre Fahrzeuge, daraus die Ersparnis, eine Aufteilung dieser Kosten und die Wirkung der Regel, mit der jeder einen Stopp in den Pool gibt.
+
+| Symbol | Bedeutung |
+|---|---|
+| $N$, $n$ | Menge und Zahl der Spediteure |
+| $P$, $P_i$, $M$ | alle Stopps, die Stopps von Spediteur $i$, ihre Gesamtzahl |
+| $d(a, b)$ | Entfernung zwischen den Punkten $a$ und $b$ |
+| $f(A, j)$ | kürzester Weg vom Depot über die Stopps in $A$, der in $j$ endet |
+| $t_i(A)$ | Länge der kürzesten Rundtour ab Depot $i$ über die Stopps in $A$ |
+| $C(S)$ | Kosten der Koalition $S$: beste Verteilung aller ihrer Stopps auf ihre Fahrzeuge |
+| $x_i$ | Kostenanteil von Spediteur $i$ |
+| $\varepsilon^*$ | Least-Core-Wert: kleinster Zuschlag, mit dem jede Gruppe höchstens $C(S)$ plus Zuschlag zahlt |
+| $K(o)$ | Gesamtkosten, wenn jeder Spediteur mit Stopps den Stopp $o_i$ in den Pool gibt |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/auftraege-zusammenlegen-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Lesehilfe.** Gegeben sind $n$ Spediteure mit Depots und Stopps; gesucht sind die Kosten jeder Koalition, daraus die Ersparnis, eine Aufteilung und die Wirkung der Auswahlregel.
